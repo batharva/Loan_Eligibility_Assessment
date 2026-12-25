@@ -1,25 +1,28 @@
-# Loan_Eligibility_Assessment
+# Loan Eligibility Assessment
 
-A machine learning notebook that explores applicant data and compares classification models for predicting the `Loan_Approved` target.
+An end-to-end machine learning project that explores loan applicant data, compares classification models, and provides an interactive Streamlit demo for loan eligibility predictions.
+
+🔗 **Live app:** [Loan Eligibility Assessment](https://loaneligibilityassessment.streamlit.app/)
 
 ## Project overview
 
-This project uses a loan applicant dataset with personal, employment, income, credit, and loan attributes. The notebook prepares the data, explores selected patterns, and evaluates three classification algorithms on a held-out test split.
+The project uses applicant, employment, income, credit, and loan attributes to predict the `Loan_Approved` target. The Jupyter notebook contains the data exploration and model comparison work. The Streamlit app trains a Gaussian Naive Bayes model from the included CSV and lets users submit applicant details for a prediction.
 
-## What I implemented
+## What I built
 
-- Removed the applicant ID field from the model data.
-- Filled missing numerical values with the column mean and missing categorical values with the most frequent value.
-- Explored approval balance, category counts, income distributions, selected feature distributions, and correlations with charts.
-- Encoded `Education_Level` and the target with label encoding, and applied one-hot encoding to selected categorical features.
-- Split the data into training and test sets (80/20, `random_state=42`) and standardized the features.
+- Removed the applicant ID from the model features.
+- Handled missing numerical values with mean imputation and missing categorical values with most-frequent imputation.
+- Explored approval balance, category counts, income distributions, selected feature distributions, and correlations using visualizations.
+- Encoded `Education_Level` and the target with label encoding, and one-hot encoded selected categorical features.
+- Used an 80/20 train-test split with `random_state=42` and standardized features.
 - Trained and evaluated Logistic Regression, K-Nearest Neighbors (`k=5`), and Gaussian Naive Bayes.
-- Added squared `DTI_Ratio` and `Credit_Score` features in a later experiment and evaluated Gaussian Naive Bayes again.
-- Reported precision, recall, F1 score, accuracy, and confusion matrices.
+- Created squared `DTI_Ratio` and `Credit_Score` features for an additional Gaussian Naive Bayes experiment.
+- Compared models using precision, recall, F1 score, accuracy, and confusion matrices.
+- Built a Streamlit interface that accepts applicant information and displays the model prediction and class probabilities.
 
-## Evaluation results
+## Notebook evaluation results
 
-Results shown are the saved notebook outputs for its 20% test split.
+These values are from the saved notebook outputs on its 20% test split.
 
 | Model / experiment | Precision | Recall | F1 score | Accuracy |
 |---|---:|---:|---:|---:|
@@ -28,23 +31,28 @@ Results shown are the saved notebook outputs for its 20% test split.
 | Gaussian Naive Bayes | 0.804 | 0.738 | 0.769 | 0.865 |
 | Gaussian Naive Bayes with squared DTI and credit score features | 0.811 | 0.705 | 0.754 | 0.860 |
 
-## Dataset
+## Run locally
 
-The notebook expects a CSV file named `loan_approval_data.csv` in the working directory. The notebook and problem statement describe fields including applicant income, co-applicant income, employment status, age, credit score, debt-to-income ratio, savings, loan amount, loan term, and `Loan_Approved`.
-
-The dataset file is not included here. Add the authorized dataset locally before running the notebook, and avoid committing private or sensitive applicant data.
-
-## Run the notebook
-
-1. Install Python and Jupyter, then install the libraries used in the notebook:
+1. Clone this repository and open the project folder.
+2. Install dependencies:
 
    ```bash
-   pip install numpy pandas seaborn matplotlib scikit-learn jupyter
+   pip install -r requirements.txt
    ```
 
-2. Place `loan_approval_data.csv` beside the notebook.
-3. Open `Loan_Eligibility_Assessment.ipynb` in Jupyter and run the cells from top to bottom.
+3. Make sure `loan_approval_data.csv` is beside `app.py` and the notebook.
+4. Start the Streamlit app:
+
+   ```bash
+   streamlit run app.py
+   ```
+
+5. To explore the notebook, open `Loan_Eligibility_Assessment.ipynb` in Jupyter and run its cells.
+
+## Dataset
+
+The included `loan_approval_data.csv` contains the applicant data used by the notebook and Streamlit app. Its fields include applicant and co-applicant income, employment status, age, credit score, debt-to-income ratio, savings, loan amount, loan term, and the `Loan_Approved` target.
 
 ## Tools
 
-Python · pandas · NumPy · scikit-learn · Matplotlib · Seaborn · Jupyter Notebook
+Python · pandas · NumPy · scikit-learn · Matplotlib · Seaborn · Jupyter Notebook · Streamlit
